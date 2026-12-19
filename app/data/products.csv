@@ -1,0 +1,43 @@
+id,name,category,price_ghs,stock,variants,description,stock_note
+V101,Lacoste Tote,bags,100,5,,Structured everyday tote bag,as of early Dec
+V102,Scarf Tote,bags,130,3,,Tote bag with a scarf detail on the handle,as of early Dec
+V103,Pink/Cream Tote,bags,100,2,,Two-tone pink and cream tote,as of early Dec
+V104,Black-Red Tote,bags,130,1,Red:1|Black:0,Tote bag with a mirror finish,as of early Dec
+V105,Kitty Tote,bags,130,2,Pink:1|Blue:1,Cute tote with a kitty design,blue price was 160 before; check
+V106,Off-White Tote,bags,90,1,,Simple off-white tote,as of early Dec
+V107,Hard-Bottom Tote,bags,160,0,Brown:0,Tote with a firm flat base,sold out
+V108,Tote with Doll Charm,bags,95,1,,Women's bag with a doll charm,estimate from cycle 1 bag sales; check
+V109,Corporate Tote Bag,bags,90,2,,Work tote that fits a laptop,estimate from cycle 1 bag sales; check
+V110,Large Everyday Tote,bags,120,0,,Simple women's leather bag,sold out
+V201,Perfume Gift Set,fragrance,120,1,,Boxed perfume gift set; a few loose bottles from opened sets are also available,1 full set plus part sets
+V202,6-piece Perfume Set,fragrance,60,3,,Six mini perfumes in one set,as of early Dec
+V203,3ml Gold Perfume (Pakistani),fragrance,12,15,,3ml roll-on perfume oil,as of early Dec
+V204,Venom Perfume,fragrance,,0,,Perfume,sold out
+V205,Lattafa Perfume Oil,fragrance,,0,,Arabian perfume oil,sold out
+V206,Perfume Atomizer,fragrance,10,100,,Refillable travel perfume spray bottle,cycle 1 count; check
+V301,Hand Cream,self-care,5,50,,Mini hand cream tube,as of early Dec
+V302,Fruit Face Mask,self-care,5,40,,Sheet face mask,as of early Dec
+V303,Eye and Lip Mask,self-care,3,80,,Hydrating eye and lip patches,as of early Dec
+V304,Korean Facial Mask,self-care,12,44,,Collagen facial sheet mask,cycle 1 count; check
+V305,Mouth Spray,self-care,20,8,,Breath freshener spray,about 8 of 35 left
+V306,Fruit Mouthwash,self-care,40,11,,Probiotic disposable mouthwash in fruit flavours,cycle 1 count; check
+V307,Tongue Cleaner,self-care,10,50,,Tongue scraper,cycle 1 count; check
+V308,Exfoliating Bath Gloves,self-care,6,28,,Scrub gloves for the shower,cycle 1 count; check
+V309,Pocket Wet Wipes,self-care,3,240,,Small pack of wet wipes,cycle 1 count; check
+V310,Toothbrush Travel Cup,self-care,20,80,,Travel cup that holds a toothbrush,cycle 1 count; check
+V401,Privacy Bed Curtain,hostel,100,6,,Curtain for bunk beds that gives privacy in shared rooms,as of early Dec
+V402,Shoe Rack,hostel,,0,Black:0|White:0,Shoe rack,sold out
+V501,Car Phone Mount,gadgets,50,3,,Suction phone holder for the car,as of early Dec
+V502,POV Chest Phone Holder,gadgets,70,1,,Wearable phone holder for POV videos,as of early Dec
+V503,Lint Remover,gadgets,60,1,,Rechargeable fabric lint remover,as of early Dec
+V504,Smart Watch,gadgets,100,3,,Smart watch,cycle 1 count; check
+V505,P9 Wireless Headphones,gadgets,70,6,,Over-ear Bluetooth headphones,cycle 1 count; check
+V506,Laptop Stand,gadgets,80,15,,Foldable laptop stand,cycle 1 count; check
+V507,Foldable Phone Stand,gadgets,25,40,,Desk phone stand,cycle 1 count; check
+V508,Cable Organizer Pouch,gadgets,15,40,,Clear pouch for chargers and cables,cycle 1 count; check
+V509,Handheld Mini Fan,gadgets,50,10,,Rechargeable handheld fan,cycle 1 count; check
+V601,Vegetable Slicer (16 piece),home,150,1,,Kitchen slicer set,as of early Dec
+V602,Lego Blocks (100 piece),home,20,1,,Building blocks set,as of early Dec
+V603,UV Umbrella 8-Bone Automatic,home,60,3,,Automatic UV-protection umbrella,cycle 1 count; check
+V604,UV Umbrella 8-Bone Manual,home,65,1,,Manual UV-protection umbrella,cycle 1 count; check
+V605,UV Umbrella Gradient 40-Bone,home,60,2,,Automatic gradient umbrella,cycle 1 count; check

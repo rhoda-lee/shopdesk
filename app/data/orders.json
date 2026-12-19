@@ -1,0 +1,6 @@
+[
+  {"order_id": "VD-2041", "phone_last4": "4821", "items": [{"product_id": "V101", "qty": 1}], "status": "out_for_delivery", "delivery_area": "UG campus (Legon)", "eta": "today before 6pm"},
+  {"order_id": "VD-2042", "phone_last4": "1190", "items": [{"product_id": "V401", "qty": 1}, {"product_id": "V301", "qty": 2}], "status": "processing", "delivery_area": "Tema", "eta": "2 to 3 working days"},
+  {"order_id": "VD-2043", "phone_last4": "7765", "items": [{"product_id": "V202", "qty": 1}], "status": "delivered", "delivery_area": "Accra", "eta": "delivered on Monday"},
+  {"order_id": "VD-2044", "phone_last4": "3302", "items": [{"product_id": "V102", "qty": 1}], "status": "awaiting_payment", "delivery_area": "Kasoa", "eta": "ships once Mobile Money payment is confirmed"}
+]

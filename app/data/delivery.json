@@ -1,0 +1,12 @@
+{
+  "_note": "Placeholder fees. Replace with Vendora's real delivery fees.",
+  "fees_ghs": {
+    "UG campus (Legon)": 0,
+    "Accra": 30,
+    "Tema": 40,
+    "Kasoa": 30,
+    "Outside Accra (courier)": 60
+  },
+  "free_delivery_over_ghs": 500,
+  "free_delivery_areas": ["UG campus (Legon)", "Accra"]
+}
