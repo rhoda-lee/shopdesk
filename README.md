@@ -3,7 +3,7 @@
 A Claude-powered customer assistant for Vendora, my import business in Accra.
 
 **Live demo:** [RENDER LINK]
-**Evals:** 18/19 passing on the latest full run (see [Evals](#evals))
+**Evals:** 19 cases, 94 of 95 passed across 5 runs (see [Evals](#evals))
 
 ## Why I built it
 
@@ -41,7 +41,7 @@ The four tools:
 | `search_products` | Searches names, descriptions, categories and colors, and returns up to 6 products with price, stock and stock per color. |
 | `quote_price` | Gives the total for one product, a quantity and a delivery area, after checking stock and adding the delivery fee. |
 | `check_order` | Returns an order's status, items, delivery area and ETA, given the order ID and the last 4 phone digits. |
-| `escalate_to_human` | Hands a conversation to me: confirmed orders, refunds, complaints and so on. Logs a ticket with the reason and a summary to `app/data/escalations.jsonl`, returns the ticket ID, and alerts me on WhatsApp. |
+| `escalate_to_human` | Hands a conversation to me: confirmed orders, refunds, complaints and so on. Logs a ticket with the reason and a summary to `app/data/escalations.jsonl`, returns the ticket ID, and alerts me on WhatsApp when that's connected. |
 
 Delivery fees, from `app/data/delivery.json`:
 
@@ -104,7 +104,9 @@ python -m evals.run_evals
 
 The results are printed and saved to `evals/results.md`.
 
-**Result:** 18/19 passing with `claude-haiku-5-5` on the latest full run, with most replies in 2 to 4 seconds. The miss was `sourcing_request`: the agent offered to pass the request to me but didn't create the ticket. It passed 3 out of 3 when I reran it, so it's an intermittent failure I still need to fix.
+**Result:** across 5 full runs with `claude-haiku-5-5`, 94 of 95 cases passed, and most replies took 2 to 4 seconds. Four runs were 19/19.
+
+The one miss was `sourcing_request`, in one run out of five: the customer asked me to get a pink mini backpack, and the agent suggested the pink bags I already stock but didn't pass the request to me. Suggesting alternatives is fine, but dropping the request loses a sale I could have sourced. Because it only failed sometimes, a single passing run would have hidden it. That's why I run the suite more than once. The fix is a prompt rule: always hand sourcing requests to me, even when suggesting similar items.
 
 When I changed my real delivery fees, two cases failed because they had the old totals hardcoded. The agent was right and the tests were stale, so I updated them. Then I changed the pricing cases so the expected totals are computed from the live price and delivery data, so changing a fee no longer breaks the tests.
 
