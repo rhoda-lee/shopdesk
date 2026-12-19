@@ -1,0 +1,17 @@
+date,order_id,product_id,product_name,qty,unit_price_ghs,total_ghs,channel,delivery_area
+2026-12-12,VD-2030,V101,Lacoste Tote,1,100,100,whatsapp,UG campus (Legon)
+2026-12-12,VD-2031,V301,Hand Cream,4,5,20,whatsapp,UG campus (Legon)
+2026-12-13,VD-2032,V401,Privacy Bed Curtain,2,100,200,whatsapp,Accra
+2026-12-13,VD-2033,V202,6-piece Perfume Set,1,60,60,web,Tema
+2026-12-14,VD-2034,V102,Scarf Tote,1,130,130,whatsapp,Accra
+2026-12-14,VD-2035,V303,Eye and Lip Mask,6,3,18,whatsapp,UG campus (Legon)
+2026-12-15,VD-2036,V501,Car Phone Mount,1,50,50,web,Kasoa
+2026-12-15,VD-2037,V203,3ml Gold Perfume (Pakistani),3,12,36,whatsapp,UG campus (Legon)
+2026-12-16,VD-2038,V401,Privacy Bed Curtain,1,100,100,whatsapp,Outside Accra (courier)
+2026-12-16,VD-2039,V305,Mouth Spray,2,20,40,whatsapp,Accra
+2026-12-17,VD-2040,V103,Pink/Cream Tote,1,100,100,web,Accra
+2026-12-17,VD-2041,V101,Lacoste Tote,1,100,100,whatsapp,UG campus (Legon)
+2026-12-18,VD-2042,V401,Privacy Bed Curtain,1,100,100,whatsapp,Tema
+2026-12-18,VD-2042,V301,Hand Cream,2,5,10,whatsapp,Tema
+2026-12-18,VD-2043,V202,6-piece Perfume Set,1,60,60,web,Accra
+2026-12-18,VD-2044,V102,Scarf Tote,1,130,130,whatsapp,Kasoa
