@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ShopDesk for Vendora</title>
+<style>
+  :root { --bg:#f5f3ef; --card:#fff; --ink:#1d1d1b; --muted:#6b6b66; --accent:#1f6f54; --me:#dff2e9; --line:#e4e0d8; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background:var(--bg); color:var(--ink); }
+  .wrap { max-width: 720px; margin: 0 auto; height: 100dvh; display:flex; flex-direction:column; padding: 16px; }
+  header h1 { font-size: 20px; margin: 0 0 4px; }
+  header p { margin: 0 0 12px; color: var(--muted); font-size: 14px; line-height: 1.4; }
+  #log { flex:1; overflow-y:auto; background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px; display:flex; flex-direction:column; gap:10px; }
+  .msg { max-width: 85%; padding: 10px 12px; border-radius: 12px; line-height: 1.45; white-space: pre-wrap; font-size: 15px; }
+  .bot { background:#f1efea; align-self:flex-start; }
+  .me { background:var(--me); align-self:flex-end; }
+  .tools { font-size: 12px; color: var(--muted); align-self:flex-start; margin-top:-6px; }
+  .tools span { display:inline-block; border:1px solid var(--line); border-radius:999px; padding:1px 8px; margin-right:4px; background:#fff; font-family: ui-monospace, monospace; }
+  .chips { display:flex; flex-wrap:wrap; gap:6px; margin: 10px 0; }
+  .chips button { border:1px solid var(--line); background:#fff; border-radius:999px; padding:6px 10px; font-size:13px; cursor:pointer; }
+  form { display:flex; gap:8px; }
+  input { flex:1; padding:12px; border-radius:10px; border:1px solid var(--line); font-size:15px; }
+  button.send { background:var(--accent); color:#fff; border:0; border-radius:10px; padding:0 18px; font-size:15px; cursor:pointer; }
+  button:disabled { opacity:.5; cursor:default; }
+  footer { font-size:12px; color:var(--muted); margin-top:8px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>ShopDesk for Vendora</h1>
+    <p>A Claude-powered assistant for Vendora, my small import business in Accra. It answers what customers ask me on WhatsApp all day: is it in stock, which colors, how much with delivery, where is my order. Tricky cases go to me. Products and prices are real; orders are demo data. The grey tags show which tools it used.</p>
+  </header>
+  <div id="log">
+    <div class="msg bot">Hi! I'm Vendora's assistant. Ask me about bags, perfumes, prices, delivery or your order.</div>
+  </div>
+  <div class="chips" id="chips">
+    <button>Do you have the kitty tote in blue?</button>
+    <button>How much for a bed curtain delivered to Tema?</button>
+    <button>Where is my order VD-2042? Phone ends 1190</button>
+    <button>The strap on my tote broke</button>
+  </div>
+  <form id="f">
+    <input id="q" autocomplete="off" placeholder="Type a message..." maxlength="1000">
+    <button class="send" id="send">Send</button>
+  </form>
+  <footer>No real orders or payments are taken here. Built with the Claude API and FastAPI.</footer>
+</div>
+<script>
+  const log = document.getElementById('log');
+  const form = document.getElementById('f');
+  const input = document.getElementById('q');
+  const send = document.getElementById('send');
+  let sessionId = null;
+
+  function add(text, cls) {
+    const d = document.createElement('div');
+    d.className = 'msg ' + cls;
+    d.textContent = text;
+    log.appendChild(d);
+    log.scrollTop = log.scrollHeight;
+    return d;
+  }
+  function addTools(tools) {
+    if (!tools || !tools.length) return;
+    const d = document.createElement('div');
+    d.className = 'tools';
+    tools.forEach(t => { const s = document.createElement('span'); s.textContent = t; d.appendChild(s); });
+    log.appendChild(d);
+  }
+
+  async function ask(text) {
+    add(text, 'me');
+    input.value = '';
+    send.disabled = true;
+    const typing = add('...', 'bot');
+    try {
+      const r = await fetch('/chat', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({message: text, session_id: sessionId})
+      });
+      const data = await r.json();
+      typing.remove();
+      if (!r.ok) { add(data.detail || 'Something went wrong.', 'bot'); return; }
+      sessionId = data.session_id;
+      add(data.reply, 'bot');
+      addTools(data.tools_used);
+    } catch (e) {
+      typing.remove();
+      add('Could not reach the server. Please try again.', 'bot');
+    } finally {
+      send.disabled = false;
+      input.focus();
+    }
+  }
+
+  form.addEventListener('submit', e => { e.preventDefault(); const t = input.value.trim(); if (t) ask(t); });
+  document.getElementById('chips').addEventListener('click', e => {
+    if (e.target.tagName === 'BUTTON' && !send.disabled) ask(e.target.textContent);
+  });
+</script>
+</body>
+</html>
