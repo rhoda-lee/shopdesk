@@ -2,7 +2,7 @@
 
 A Claude-powered customer assistant for Vendora, my import business in Accra.
 
-**Live demo:** [RENDER LINK]
+**Live demo:** [\[RENDER LINK\]](https://shopdesk-o4ad.onrender.com)
 **Evals:** 19 cases, 94 of 95 passed across 5 runs (see [Evals](#evals))
 
 ## Why I built it
